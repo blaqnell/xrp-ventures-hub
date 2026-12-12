@@ -25,6 +25,7 @@ export type Database = {
           memo: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_usd: number
           created_at?: string
@@ -56,6 +57,7 @@ export type Database = {
           provider_id: string
           symbol: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decimals?: number
@@ -79,16 +81,17 @@ export type Database = {
           action: string
           actor_id: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           target_id: string | null
           target_type: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           target_id?: string | null
           target_type?: string | null
@@ -97,7 +100,7 @@ export type Database = {
           action?: string
           actor_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           target_id?: string | null
           target_type?: string | null
@@ -111,6 +114,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           conversation_id: string
           last_read_at?: string
@@ -140,6 +144,7 @@ export type Database = {
           last_message_at: string
           ticket_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -170,6 +175,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           opted_in?: boolean
           pseudonym?: string | null
@@ -200,6 +206,7 @@ export type Database = {
           source: string
           volume_24h: number | null
         }
+        ComputedFields: never
         Insert: {
           asset_id: string
           change_24h_pct?: number | null
@@ -246,6 +253,7 @@ export type Database = {
           is_staff: boolean
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           attachment_path?: string | null
           body: string
@@ -285,6 +293,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -313,21 +322,22 @@ export type Database = {
           key: string
           updated_at: string
           updated_by: string | null
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           is_public?: boolean
           key: string
           updated_at?: string
           updated_by?: string | null
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           is_public?: boolean
           key?: string
           updated_at?: string
           updated_by?: string | null
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -344,6 +354,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           acquired_on?: string | null
           asset_id: string
@@ -388,6 +399,7 @@ export type Database = {
           user_id: string
           value_usd: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           price_source: string
@@ -417,6 +429,7 @@ export type Database = {
           suspended_reason: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -438,15 +451,16 @@ export type Database = {
       security_events: {
         Row: {
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           event_type: string
           id: string
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           event_type: string
           id?: string
           user_agent?: string | null
@@ -454,7 +468,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           event_type?: string
           id?: string
           user_agent?: string | null
@@ -473,6 +487,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           category?: Database["public"]["Enums"]["ticket_category"]
@@ -508,6 +523,7 @@ export type Database = {
           source: Database["public"]["Enums"]["position_source"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           asset_id: string
@@ -552,6 +568,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           demo_mode?: boolean
@@ -579,6 +596,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -600,6 +618,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           asset_id: string
           created_at?: string
@@ -640,7 +659,7 @@ export type Database = {
         Returns: string
       }
       admin_list_staff: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           display_name: string
           id: string
@@ -675,8 +694,8 @@ export type Database = {
           total: number
         }[]
       }
-      admin_metrics: { Args: never; Returns: Json }
-      admin_mfa_ok: { Args: never; Returns: boolean }
+      admin_metrics: { Args: Record<PropertyKey, never>; Returns: Json }
+      admin_mfa_ok: { Args: Record<PropertyKey, never>; Returns: boolean }
       admin_set_role: {
         Args: {
           _grant: boolean
@@ -717,7 +736,7 @@ export type Database = {
         Returns: string
       }
       get_leaderboard: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           member_since: string
           pseudonym: string
@@ -744,7 +763,7 @@ export type Database = {
         Args: { _event: string; _user_agent?: string }
         Returns: undefined
       }
-      my_account_balance: { Args: never; Returns: number }
+      my_account_balance: { Args: Record<PropertyKey, never>; Returns: number }
       require_admin_level: {
         Args: { _roles: Database["public"]["Enums"]["app_role"][] }
         Returns: undefined
