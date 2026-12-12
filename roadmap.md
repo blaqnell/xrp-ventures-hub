@@ -1,3 +1,5 @@
 # Roadmap
 
-- Confirm the real-money handling method, then keep verified real funds and admin-created promotional credits separate, with the requested admin withdrawal controls and user contact flow.
+- Confirm the business registration country, deposit method, and legal/payment readiness before enabling real-money account funding or withdrawals.
+- Once real-money operations are confirmed, separate verified customer funds from admin promotional credits in account balances, history, and admin controls; preserve authorization, auditing, and withdrawal limits.
+- Align public disclosures and deposit/withdrawal instructions with the verified operating model; do not claim that real transfers are enabled until exercised through a configured provider.
